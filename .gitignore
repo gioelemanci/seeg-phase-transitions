@@ -7,3 +7,6 @@ CN data/
 *.edf
 
 seeg_env/
+processed/
+src/__pycache__/
+out/
