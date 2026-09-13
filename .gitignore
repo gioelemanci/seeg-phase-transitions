@@ -1,0 +1,9 @@
+# Large sEEG dataset folder (includes space in name)
+CN data/
+"CN data/"
+*.npz
+*.mat
+*.h5
+*.edf
+
+seeg_env/
