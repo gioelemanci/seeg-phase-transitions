@@ -1,7 +1,7 @@
 import os
 import matplotlib.pyplot as plt
 import numpy as np
-from src.config import OUTPUTS_DIR, PROCESSED_DIR, TARGET_RECORDING_ID
+from src.config import OUTPUTS_DIR, PROCESSED_DIR, TARGET_RECORDING_ID, SNAPSHOT_TIMES
 from src.spectral_metrics import (
     compute_eigenvector_centrality,
     compute_fiedler_and_spectral_gap,
@@ -57,8 +57,8 @@ def main():
     print(f"[INFO] Saved spectral trajectories to {out_spec_path}")
 
     # 4. Extract Centrality at critical snapshot (t approx 0) vs baseline (t approx -20s)
-    idx_baseline = np.argmin(np.abs(time_centers - (-20.0)))
-    idx_critical = np.argmin(np.abs(time_centers - 0.0))
+    idx_baseline = np.argmin(np.abs(time_centers - SNAPSHOT_TIMES["pre_ictal"]))
+    idx_critical = np.argmin(np.abs(time_centers - SNAPSHOT_TIMES["onset"]))
 
     eig_centrality_baseline = compute_eigenvector_centrality(W_tensor[idx_baseline])
     eig_centrality_critical = compute_eigenvector_centrality(W_tensor[idx_critical])

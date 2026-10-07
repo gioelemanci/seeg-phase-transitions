@@ -15,7 +15,7 @@ def plot_network_communities(W, time_sec, threshold=0.65, ax=None, title_suffix=
     time_sec : float
         The time center of the window (used for the title).
     threshold : float
-        Threshold to binarize the matrix (default 0.65).
+        Threshold to binarize the matrix (default 0.5).
     ax : matplotlib.axes.Axes, optional
         The axis on which to plot. If None, current axis is used.
     title_suffix : str

@@ -7,6 +7,7 @@ from src.config import (
     OUTPUTS_DIR,
     PROCESSED_DIR,
     TARGET_RECORDING_ID,
+    SNAPSHOT_TIMES,
 )
 from src.network_analyzer import binarize_adjacency
 
@@ -35,9 +36,9 @@ def main():
     data_chunk = np.load(chunk_path)
     channel_labels = [str(ch).strip(" '\"") for ch in data_chunk["channels"]]
 
-    threshold = DEFAULT_THRESHOLD  # 0.65
-    idx_pre = np.argmin(np.abs(time_centers - (-20.0)))
-    idx_crit = np.argmin(np.abs(time_centers - 0.0))
+    threshold = DEFAULT_THRESHOLD 
+    idx_pre = np.argmin(np.abs(time_centers - SNAPSHOT_TIMES["pre_ictal"]))
+    idx_crit = np.argmin(np.abs(time_centers - SNAPSHOT_TIMES["onset"]))
 
     # Binary matrices at threshold theta
     A_pre = binarize_adjacency(W_tensor[idx_pre], threshold=threshold)

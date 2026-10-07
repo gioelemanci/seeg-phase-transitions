@@ -2,7 +2,7 @@ import os
 import matplotlib.pyplot as plt
 import numpy as np
 import scipy.linalg as la
-from src.config import DEFAULT_THRESHOLD, OUTPUTS_DIR, PROCESSED_DIR, TARGET_RECORDING_ID
+from src.config import DEFAULT_THRESHOLD, OUTPUTS_DIR, PROCESSED_DIR, TARGET_RECORDING_ID, SNAPSHOT_TIMES
 from src.network_analyzer import binarize_adjacency
 from src.spectral_metrics import (
     compute_fiedler_and_spectral_gap,
@@ -37,7 +37,7 @@ def main():
     channel_labels = data_chunk["channels"]
 
     n_windows, n_nodes, _ = W_tensor.shape
-    threshold = DEFAULT_THRESHOLD  # 0.65
+    threshold = DEFAULT_THRESHOLD
 
     print(
         f"[INFO] Computing spectra and thresholded centrality (theta={threshold}) across {n_windows} windows..."
@@ -51,8 +51,8 @@ def main():
         fiedler_series[t_idx] = lambda_2
 
     # Snapshots
-    idx_pre = np.argmin(np.abs(time_centers - (-20.0)))
-    idx_crit = np.argmin(np.abs(time_centers - 0.0))
+    idx_pre = np.argmin(np.abs(time_centers - SNAPSHOT_TIMES["pre_ictal"]))
+    idx_crit = np.argmin(np.abs(time_centers - SNAPSHOT_TIMES["onset"]))
 
     # Binary adjacency matrices at theta = 0.65
     A_pre = binarize_adjacency(W_tensor[idx_pre], threshold=threshold)

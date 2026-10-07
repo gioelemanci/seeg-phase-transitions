@@ -1,7 +1,7 @@
 import os
 import numpy as np
 import matplotlib.pyplot as plt
-from src.config import OUTPUTS_DIR, TARGET_RECORDING_ID
+from src.config import OUTPUTS_DIR, TARGET_RECORDING_ID, SNAPSHOT_TIMES
 from src.community_plots import plot_network_communities
 
 def main():
@@ -17,9 +17,9 @@ def main():
     time_centers = data["time"]
     
     # 2. Select three representative snapshots: Pre-ictal, Onset, and Ictal
-    t_pre = -15.0
-    t_onset = 0.1  # Istante di inizio crisi
-    t_ict = 15.0
+    t_pre = SNAPSHOT_TIMES["pre_ictal"]
+    t_onset = SNAPSHOT_TIMES["onset"]
+    t_ict = SNAPSHOT_TIMES["ictal"]
     
     idx_pre = np.argmin(np.abs(time_centers - t_pre))
     idx_onset = np.argmin(np.abs(time_centers - t_onset))

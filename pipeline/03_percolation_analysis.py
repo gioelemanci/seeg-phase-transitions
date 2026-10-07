@@ -1,7 +1,7 @@
 import os
 import numpy as np
 import matplotlib.pyplot as plt
-from src.config import OUTPUTS_DIR, TARGET_RECORDING_ID
+from src.config import OUTPUTS_DIR, TARGET_RECORDING_ID, PERCOLATION_THRESHOLDS
 from src.network_analyzer import compute_percolation_metrics
 
 def main():
@@ -13,7 +13,7 @@ def main():
     W = data["W"]
     time_centers = data["time"]
 
-    thresholds = [0.55, 0.65, 0.75]
+    thresholds = PERCOLATION_THRESHOLDS
     giant_comp, chi, mean_k = compute_percolation_metrics(W, thresholds)
 
     # Plot
