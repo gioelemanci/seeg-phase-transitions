@@ -8,7 +8,7 @@ from src.config import (
     SLIDING_WINDOW_SEC,
     TARGET_RECORDING_ID,
 )
-from src.network_builder import compute_dynamic_functional_connectivity
+from src.network_analyzer import compute_dynamic_functional_connectivity
 
 
 def main():
@@ -51,8 +51,8 @@ def main():
     np.savez_compressed(out_conn, W=W, time=time_centers)
 
     # 5. Visual comparison: Pre-ictal vs Ictal Adjacency Matrix
-    idx_pre = np.argmin(np.abs(time_centers - (-20.0)))
-    idx_ict = np.argmin(np.abs(time_centers - 10.0))
+    idx_pre = np.argmin(np.abs(time_centers - (-15.0)))
+    idx_ict = np.argmin(np.abs(time_centers - 15.0))
 
     fig = plt.figure(figsize=(15, 6))
 

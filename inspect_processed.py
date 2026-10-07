@@ -1,7 +1,7 @@
 import os
 import matplotlib.pyplot as plt
 import numpy as np
-from src.config import PROCESSED_DIR, TARGET_RECORDING_ID
+from src.config import OUTPUTS_DIR, PROCESSED_DIR, TARGET_RECORDING_ID
 
 
 def main():
@@ -50,6 +50,9 @@ def main():
     ax2.grid(True, alpha=0.3)
 
     plt.tight_layout()
+    out_fig = os.path.join(OUTPUTS_DIR, "processed_inspection.png")
+    plt.savefig(out_fig, dpi=300)
+    print(f"[INFO] inspection figure saved to {out_fig}")
     plt.show()
 
 

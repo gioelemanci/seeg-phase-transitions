@@ -6,13 +6,15 @@ from src.config import OUTPUTS_DIR, TARGET_RECORDING_ID
 
 # Execution pipeline scripts in logical order
 PIPELINE_SCRIPTS = [
-    "01_run_preprocessing.py",
+    #"01_run_preprocessing.py",
     "02_run_percolation.py",
-    "03_percolation_analysis.py",
-    "04a_run_spectral.py",
-    "04b_run_spectral.py",
-    "05_rank_hubs.py",
-    "06_critical_slowing_down.py",
+    #"03_percolation_analysis.py",
+    #"04a_run_spectral.py",
+    #"04b_run_spectral.py",
+    #"05_rank_hubs.py",
+    #"06_critical_slowing_down.py",
+    "07_community_modularity.py",
+    "08_plot_communities.py",
 ]
 
 

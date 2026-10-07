@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import scipy.linalg as la
 from src.config import DEFAULT_THRESHOLD, OUTPUTS_DIR, PROCESSED_DIR, TARGET_RECORDING_ID
-from src.network_builder import binarize_adjacency
+from src.network_analyzer import binarize_adjacency
 from src.spectral_metrics import (
     compute_fiedler_and_spectral_gap,
 )

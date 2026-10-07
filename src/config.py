@@ -2,7 +2,7 @@ import os
 
 # Base paths
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA_DIR = os.path.join(PROJECT_ROOT, "CN data")
+DATA_DIR = os.path.join(PROJECT_ROOT, "data")
 PROCESSED_DIR = os.path.join(PROJECT_ROOT, "processed")
 OUTPUTS_DIR = os.path.join(PROJECT_ROOT, "out")
 README_PATH = os.path.join(DATA_DIR, "README.txt")
@@ -18,7 +18,7 @@ WINDOW_POST_ONSET_SEC = 120.0
 # Network sliding window parameters
 # Time length of each window (in seconds)
 SLIDING_WINDOW_SEC = 2.0
-# Step size between successive windows (0.5s -> 75% overlap)
+# Step size between successive windows (there is overlap)
 SLIDING_STEP_SEC = 0.5
 
 # Threshold for adjacency percolation filtering

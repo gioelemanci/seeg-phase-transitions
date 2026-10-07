@@ -1,50 +1,8 @@
 import os
-import networkx as nx
 import numpy as np
 import matplotlib.pyplot as plt
 from src.config import OUTPUTS_DIR, TARGET_RECORDING_ID
-
-def compute_percolation_metrics(W_tensor, thresholds=[0.5, 0.6, 0.7]):
-    """
-    Computes:
-    1. Size of the Giant Connected Component S(t) = N_giant / N
-    2. Topological Susceptibility chi(t) = Var(k_i)
-    """
-    n_windows, n_nodes, _ = W_tensor.shape
-    
-    giant_components = {th: np.zeros(n_windows) for th in thresholds}
-    susceptibility = {th: np.zeros(n_windows) for th in thresholds}
-    mean_strength = np.zeros(n_windows)
-
-    print(f"[INFO] Running percolation analysis across {n_windows} windows...")
-
-    for t_idx in range(n_windows):
-        W = W_tensor[t_idx]
-        # Node strength (weighted degree)
-        k = np.sum(W, axis=1)
-        mean_strength[t_idx] = np.mean(k)
-
-        for th in thresholds:
-            # Binarize adjacency: A_ij = 1 if W_ij >= th
-            A = (W >= th).astype(int)
-            np.fill_diagonal(A, 0)
-            
-            # Build graph
-            G = nx.from_numpy_array(A)
-            
-            # Giant connected component size
-            if G.number_of_edges() > 0:
-                components = list(nx.connected_components(G))
-                largest_cc = len(max(components, key=len))
-                giant_components[th][t_idx] = largest_cc / n_nodes
-            else:
-                giant_components[th][t_idx] = 1.0 / n_nodes
-            
-            # Degree fluctuations (Susceptibility)
-            degrees = [d for _, d in G.degree()]
-            susceptibility[th][t_idx] = np.var(degrees)
-
-    return giant_components, susceptibility, mean_strength
+from src.network_analyzer import compute_percolation_metrics
 
 def main():
     conn_path = os.path.join(OUTPUTS_DIR, f"{TARGET_RECORDING_ID}_dyn_connectivity.npz")

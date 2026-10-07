@@ -8,7 +8,7 @@ from src.config import (
     PROCESSED_DIR,
     TARGET_RECORDING_ID,
 )
-from src.network_builder import binarize_adjacency
+from src.network_analyzer import binarize_adjacency
 
 
 def compute_binary_leading_eigenvector(A):
