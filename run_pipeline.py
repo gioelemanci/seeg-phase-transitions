@@ -5,7 +5,6 @@ import sys
 from src.config import OUTPUTS_DIR, TARGET_RECORDING_ID
 
 # Execution pipeline scripts in logical order
-# Usiamo os.path.join per garantire che il percorso "pipeline/..." funzioni su qualsiasi sistema operativo
 PIPELINE_SCRIPTS = [
     # os.path.join("pipeline", "01_run_preprocessing.py"),
     os.path.join("pipeline", "02_run_percolation.py"),
@@ -15,7 +14,8 @@ PIPELINE_SCRIPTS = [
     # os.path.join("pipeline", "05_rank_hubs.py"),
     # os.path.join("pipeline", "06_critical_slowing_down.py"),
     # os.path.join("pipeline", "07_community_modularity.py"),
-    # os.path.join("pipeline", "08_plot_communities.py"),
+    os.path.join("pipeline", "08_plot_communities.py"),
+    # os.path.join("pipeline", "09_run_spatial_analysis.py"),
 ]
 
 
@@ -27,8 +27,6 @@ def run_command(cmd):
     
     env = os.environ.copy()
     env["MPLBACKEND"] = "Agg"  # Disable interactive plot windows, export PNGs only
-    # Aggiunta fondamentale: diciamo agli script nella sottocartella "pipeline" 
-    # che la radice del progetto per gli import (come "src") è la cartella corrente.
     env["PYTHONPATH"] = os.path.abspath(".") 
     
     res = subprocess.run([sys.executable, cmd], check=True, env=env)

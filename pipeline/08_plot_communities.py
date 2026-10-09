@@ -1,8 +1,8 @@
 import os
 import numpy as np
 import matplotlib.pyplot as plt
-from src.config import OUTPUTS_DIR, TARGET_RECORDING_ID, SNAPSHOT_TIMES
-from src.community_plots import plot_network_communities
+from src.config import OUTPUTS_DIR, TARGET_RECORDING_ID, SNAPSHOT_TIMES, DEFAULT_THRESHOLD
+from src.community_metrics import plot_network_communities
 
 def main():
     print("[INFO] Starting topological community visualization...")
@@ -22,7 +22,7 @@ def main():
     t_ict = SNAPSHOT_TIMES["ictal"]
     
     idx_pre = np.argmin(np.abs(time_centers - t_pre))
-    idx_onset = np.argmin(np.abs(time_centers - t_onset))
+    idx_onset = np.where(time_centers >= t_onset)[0][0]
     idx_ict = np.argmin(np.abs(time_centers - t_ict))
     
     print(f"[INFO] Selected Pre-ictal window at t = {time_centers[idx_pre]:.1f} s")
@@ -38,7 +38,7 @@ def main():
     plot_network_communities(
         W=W_tensor[idx_pre], 
         time_sec=time_centers[idx_pre], 
-        threshold=0.65, 
+        threshold=DEFAULT_THRESHOLD, 
         ax=axes[0], 
         title_suffix="Pre-ictal Phase: Highly Segregated"
     )
@@ -48,7 +48,7 @@ def main():
     plot_network_communities(
         W=W_tensor[idx_onset], 
         time_sec=time_centers[idx_onset], 
-        threshold=0.65, 
+        threshold=DEFAULT_THRESHOLD, 
         ax=axes[1], 
         title_suffix="Seizure Onset: Transition Phase"
     )
@@ -58,7 +58,7 @@ def main():
     plot_network_communities(
         W=W_tensor[idx_ict], 
         time_sec=time_centers[idx_ict], 
-        threshold=0.65, 
+        threshold=DEFAULT_THRESHOLD, 
         ax=axes[2], 
         title_suffix="Ictal Phase: Giant Component Emergence"
     )
@@ -66,7 +66,7 @@ def main():
     # 4. Save and Show the result
     plt.tight_layout(rect=[0, 0.03, 1, 0.95]) # Adjust layout to fit main title
     
-    out_plot = os.path.join(OUTPUTS_DIR, f"{TARGET_RECORDING_ID}_community_topology.png")
+    out_plot = os.path.join(OUTPUTS_DIR, f"community_topology.png")
     plt.savefig(out_plot, dpi=300, bbox_inches='tight')
     print(f"[DONE] Topological community plot saved to: {out_plot}")
     
