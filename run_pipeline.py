@@ -11,11 +11,12 @@ PIPELINE_SCRIPTS = [
     # os.path.join("pipeline", "03_percolation_analysis.py"),
     # os.path.join("pipeline", "04a_run_spectral.py"),
     # os.path.join("pipeline", "04b_run_spectral.py"),
-    # os.path.join("pipeline", "05_rank_hubs.py"),
+    os.path.join("pipeline", "05_rank_hubs.py"),
     # os.path.join("pipeline", "06_critical_slowing_down.py"),
     # os.path.join("pipeline", "07_community_modularity.py"),
-    os.path.join("pipeline", "08_plot_communities.py"),
+    # os.path.join("pipeline", "08_plot_communities.py"),
     # os.path.join("pipeline", "09_run_spatial_analysis.py"),
+    os.path.join("pipeline", "10_run_preictal_decoupling.py"),
 ]
 
 
