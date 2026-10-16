@@ -1,10 +1,10 @@
 import os
 import numpy as np
-from src.config import DATA_DIR, README_PATH
+from src.config import DATA_DIR, README_PATH, ONSET_OVERRIDES_SEC
 
 
 def load_metadata(readme_path=README_PATH):
-    """Parses the README file to map recording IDs to patient info and onset timestamps."""
+    """Parses the README file and applies manual onset overrides if defined in config.py."""
     metadata = {}
     if not os.path.exists(readme_path):
         raise FileNotFoundError(f"Metadata file not found: {readme_path}")
@@ -16,9 +16,14 @@ def load_metadata(readme_path=README_PATH):
                 continue
             parts = [p.strip() for p in clean.split(",")]
             if len(parts) >= 3:
-                metadata[parts[1]] = {
+                rec_id = parts[1]
+                clinical_onset = float(parts[2])
+                final_onset = ONSET_OVERRIDES_SEC.get(rec_id, clinical_onset)
+
+                metadata[rec_id] = {
                     "patient_id": parts[0],
-                    "onset_sec": float(parts[2]),
+                    "onset_sec": final_onset,
+                    "clinical_onset_sec": clinical_onset,
                 }
     return metadata
 

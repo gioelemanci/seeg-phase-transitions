@@ -8,7 +8,15 @@ OUTPUTS_DIR = os.path.join(ROOT_DIR, "out")
 README_PATH = os.path.join(DATA_DIR, "README.txt")  # Verify if the file is named README or README.txt
 
 # --- Target Recording (allows dynamic override from run_pipeline.py via environment variable) ---
-TARGET_RECORDING_ID = os.getenv("TARGET_RECORDING_ID", "DB470450")
+TARGET_RECORDING_ID = os.getenv("TARGET_RECORDING_ID", "DQ0040P6")
+
+# --- Manual Onset Overrides (in seconds from recording start) ---
+# Overrides inaccurate clinical timestamps from README.txt without modifying raw metadata.
+ONSET_OVERRIDES_SEC = {
+    "DB470451": 5066.5,
+    "DQ0040P6": 6739.5,
+    "DQ0040WG": 4554.5,
+}
 
 # --- Signal Extraction Parameters (Step 01) ---
 WINDOW_PRE_ONSET_SEC = 120.0
