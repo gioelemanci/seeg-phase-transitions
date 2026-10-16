@@ -3,111 +3,109 @@ import networkx as nx
 
 
 def compute_dynamic_functional_connectivity(
-    signal, sfreq, window_sec=2.0, step_sec=0.5, abs_val=True
+    signal, sfreq, window_sec=2.0, step_sec=0.5, abs_val=False
 ):
-    """Computes time-resolved Pearson correlation matrices across sliding windows.
-
-    Parameters:
-    -----------
-    signal : np.ndarray, shape (N_channels, N_samples)
-        Standardized multichannel time-series.
-    sfreq : float
-        Sampling frequency (Hz).
-    window_sec : float
-        Duration of each temporal window (seconds).
-    step_sec : float
-        Step displacement between successive windows (seconds).
-    abs_val : bool
-        If True, takes the absolute value |r_ij| of correlations.
-
-    Returns:
-    --------
-    W : np.ndarray, shape (K_windows, N_channels, N_channels)
-        3D tensor of dynamic weighted adjacency matrices.
-    window_centers : np.ndarray, shape (K_windows,)
-        Relative time center for each window.
+    """
+    Computes dynamic Pearson correlation tensor W(t) across sliding windows.
+    By default, abs_val=False preserves signed correlations in [-1, 1].
     """
     n_channels, n_samples = signal.shape
-    w_samples = int(window_sec * sfreq)
+    win_samples = int(window_sec * sfreq)
     step_samples = int(step_sec * sfreq)
 
-    # Compute window starting indices
-    start_indices = np.arange(0, n_samples - w_samples + 1, step_samples)
-    n_windows = len(start_indices)
-
-    print(
-        f"[INFO] Computing dynamic connectivity across {n_windows} windows (N={n_channels})..."
-    )
+    starts = np.arange(0, n_samples - win_samples + 1, step_samples)
+    n_windows = len(starts)
 
     W = np.zeros((n_windows, n_channels, n_channels), dtype=np.float32)
-    window_centers = np.zeros(n_windows, dtype=np.float32)
+    centers_sec = np.zeros(n_windows, dtype=np.float32)
 
-    for idx, s_idx in enumerate(start_indices):
-        e_idx = s_idx + w_samples
-        chunk = signal[:, s_idx:e_idx]
+    for idx, s in enumerate(starts):
+        e = s + win_samples
+        segment = signal[:, s:e]
 
-        # Pearson correlation matrix between all pairs
-        corr = np.corrcoef(chunk)
-
-        # Handle NaNs if a channel has zero variance in that window
+        corr = np.corrcoef(segment)
         corr = np.nan_to_num(corr, nan=0.0)
+        np.fill_diagonal(corr, 0.0)
 
         if abs_val:
             corr = np.abs(corr)
 
-        # Eliminate self-loops
-        np.fill_diagonal(corr, 0.0)
+        W[idx] = corr
+        centers_sec[idx] = (s + win_samples / 2.0) / sfreq
 
-        W[idx] = corr.astype(np.float32)
-        window_centers[idx] = (s_idx + e_idx) / (2.0 * sfreq)
-
-    return W, window_centers
+    return W, centers_sec
 
 
-def binarize_adjacency(W, threshold=0.65):
-    """Applies a hard threshold to produce binary adjacency matrices A_ij = Theta(W_ij - theta)."""
-    A = (W >= threshold).astype(np.uint8)
+def binarize_adjacency(W_matrix, threshold=0.50, mode="positive"):
+    """
+    Binarizes a single signed connectivity matrix W_matrix.
+    - mode='positive': keeps cooperative in-phase links (W_ij >= threshold)
+    - mode='negative': keeps anticorrelated links (W_ij <= -abs(threshold))
+    - mode='abs': keeps both (|W_ij| >= threshold)
+    """
+    if mode == "positive":
+        A = (W_matrix >= threshold).astype(int)
+    elif mode == "negative":
+        A = (W_matrix <= -abs(threshold)).astype(int)
+    elif mode == "abs":
+        A = (np.abs(W_matrix) >= threshold).astype(int)
+    else:
+        raise ValueError(f"Unknown binarization mode: {mode}")
+
+    np.fill_diagonal(A, 0)
     return A
 
-def compute_percolation_metrics(W_tensor, thresholds=[0.5, 0.6, 0.7]):
+
+def compute_signed_global_metrics(W_tensor, pos_thresh=0.50, neg_thresh=-0.35):
     """
-    Computes:
-    1. Size of the Giant Connected Component S(t) = N_giant / N
-    2. Topological Susceptibility chi(t) = Var(k_i)
+    Computes global positive synchronization and negative decoupling trajectories
+    from the signed connectivity tensor W_tensor in [-1, 1].
     """
     n_windows, n_nodes, _ = W_tensor.shape
-    
-    giant_components = {th: np.zeros(n_windows) for th in thresholds}
-    susceptibility = {th: np.zeros(n_windows) for th in thresholds}
-    mean_strength = np.zeros(n_windows)
+    triu_idx = np.triu_indices(n_nodes, k=1)
+    n_pairs = len(triu_idx[0])
 
-    print(f"[INFO] Running percolation analysis across {n_windows} windows...")
+    mean_pos_sync = np.zeros(n_windows)
+    pos_edge_density = np.zeros(n_windows)
+    neg_edge_density = np.zeros(n_windows)
 
-    for t_idx in range(n_windows):
-        W = W_tensor[t_idx]
-        # Node strength (weighted degree)
-        k = np.sum(W, axis=1)
-        mean_strength[t_idx] = np.mean(k)
+    for t in range(n_windows):
+        vals = W_tensor[t][triu_idx]
+        pos_vals = np.maximum(0.0, vals)
 
-        for th in thresholds:
-            # Binarize adjacency: A_ij = 1 if W_ij >= th
-            A = binarize_adjacency(W, threshold=th)
-            np.fill_diagonal(A, 0)
-            
-            # Build graph
+        mean_pos_sync[t] = np.mean(pos_vals)
+        pos_edge_density[t] = np.sum(vals >= pos_thresh) / n_pairs
+        neg_edge_density[t] = np.sum(vals <= neg_thresh) / n_pairs
+
+    return {
+        "mean_pos_sync": mean_pos_sync,
+        "pos_edge_density": pos_edge_density,
+        "neg_edge_density": neg_edge_density,
+    }
+
+
+def compute_percolation_metrics(W_tensor, thresholds):
+    """
+    Computes Giant Connected Component size S(t) and degree variance Chi(t)
+    across multiple positive correlation thresholds.
+    """
+    n_windows, n_nodes, _ = W_tensor.shape
+    giant_comp = {th: np.zeros(n_windows) for th in thresholds}
+    chi = {th: np.zeros(n_windows) for th in thresholds}
+    mean_k = {th: np.zeros(n_windows) for th in thresholds}
+
+    for th in thresholds:
+        for t in range(n_windows):
+            A = binarize_adjacency(W_tensor[t], threshold=th, mode="positive")
+            degrees = np.sum(A, axis=1)
+            mean_k[th][t] = np.mean(degrees)
+            chi[th][t] = np.var(degrees)
+
             G = nx.from_numpy_array(A)
-            
-            # Giant connected component size
             if G.number_of_edges() > 0:
-                components = list(nx.connected_components(G))
-                largest_cc = len(max(components, key=len))
-                giant_components[th][t_idx] = largest_cc / n_nodes
+                largest_cc = max(nx.connected_components(G), key=len)
+                giant_comp[th][t] = len(largest_cc) / float(n_nodes)
             else:
-                giant_components[th][t_idx] = 1.0 / n_nodes
-            
-            # Degree fluctuations (Susceptibility)
-            degrees = [d for _, d in G.degree()]
-            susceptibility[th][t_idx] = np.var(degrees)
+                giant_comp[th][t] = 1.0 / float(n_nodes)
 
-    return giant_components, susceptibility, mean_strength
-
+    return giant_comp, chi, mean_k
