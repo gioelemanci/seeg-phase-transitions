@@ -47,3 +47,56 @@ EPOCHS = {
     "onset": (0.0, 15.0),           # Critical seizure recruitment phase
     "ictal": (15.0, 60.0),          # Established ictal propagation
 }
+
+# --- Patient-Specific Adaptive Profiles (Data-Driven Calibration) ---
+# Allows adapting critical percolation threshold, onset alignment, and clean baseline
+# windows to each recording's baseline connectivity density without altering core algorithms.
+PATIENT_PROFILES = {
+    "DB470450": {
+        "pos_threshold": 0.55,
+        "neg_threshold": -0.35,
+        "epochs": {
+            "baseline": (-84.0, -34.0),
+            "premonitory": (-15.0, 0.0),
+            "onset": (0.0, 15.0),
+            "ictal": (15.0, 60.0),
+        },
+    },
+    "DB470451": {
+        "pos_threshold": 0.55,
+        "neg_threshold": -0.35,
+        "epochs": {
+            "baseline": (-70.0, -20.0),
+            "premonitory": (-15.0, 0.0),
+            "onset": (0.0, 15.0),
+            "ictal": (15.0, 60.0),
+        },
+    },
+    "DQ0040P6": {
+        "pos_threshold": 0.55,
+        "neg_threshold": -0.35,
+        "epochs": {
+            "baseline": (-99.0, -49.0),
+            "premonitory": (-15.0, 0.0),
+            "onset": (0.0, 15.0),
+            "ictal": (15.0, 60.0),
+        },
+    },
+    "DQ0040WG": {
+        "pos_threshold": 0.60,
+        "neg_threshold": -0.40,
+        "epochs": {
+            "baseline": (-106.0, -56.0),
+            "premonitory": (-15.0, 0.0),
+            "onset": (0.0, 15.0),
+            "ictal": (15.0, 60.0),
+        },
+    },
+}
+
+# Automatically apply profile if TARGET_RECORDING_ID is registered in PATIENT_PROFILES
+if TARGET_RECORDING_ID in PATIENT_PROFILES:
+    _prof = PATIENT_PROFILES[TARGET_RECORDING_ID]
+    DEFAULT_THRESHOLD = _prof.get("pos_threshold", DEFAULT_THRESHOLD)
+    NEG_DECOUPLING_THRESHOLD = _prof.get("neg_threshold", NEG_DECOUPLING_THRESHOLD)
+    EPOCHS = _prof.get("epochs", EPOCHS)

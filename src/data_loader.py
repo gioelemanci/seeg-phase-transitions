@@ -71,6 +71,19 @@ def extract_transition_chunk(
     print(f"[INFO] Loading samples [{start_sample}:{end_sample}] into RAM...")
     raw_chunk = np.array(signal_arr[:, start_sample:end_sample], dtype=np.float64)
 
+    # Filter out non-intracranial channels (POL, ECG, MK)
+    if len(channel_names) > 0:
+        valid_indices = [
+            i for i, ch in enumerate(channel_names) 
+            if "POL" not in str(ch).upper() and "ECG" not in str(ch).upper() and "MK" not in str(ch).upper()
+        ]
+        # Apply the valid indices to channel names and raw_chunk
+        dropped_count = total_channels - len(valid_indices)
+        if dropped_count > 0:
+            print(f"[INFO] Dropped {dropped_count} non-intracranial channels (POL/ECG/MK). Keeping {len(valid_indices)} channels.")
+            raw_chunk = raw_chunk[valid_indices, :]
+            channel_names = channel_names[valid_indices]
+
     # Channel-wise standard z-score: (x - mean) / std
     print("[INFO] Computing channel-wise z-score normalization...")
     means = np.mean(raw_chunk, axis=1, keepdims=True)

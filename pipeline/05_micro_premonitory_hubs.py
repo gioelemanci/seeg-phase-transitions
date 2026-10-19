@@ -130,7 +130,7 @@ def main():
     axes[1].axhline(0.0, color="black", linestyle=":", lw=1.0)
     axes[1].axvspan(EPOCHS["premonitory"][0], EPOCHS["premonitory"][1], color="orange", alpha=0.22)
     axes[1].set_ylabel("Mean Signed Corr. $\\bar{W}_i(t)$", fontsize=10.5)
-    axes[1].set_title("Trajectories of Top 5 Premonitory Decoupled Channels (Pre-Onset Isolation -> Bifurcation)", fontsize=11.5, fontweight="bold")
+    axes[1].set_title("Trajectories of Top 5 Premonitory Decoupled Channels", fontsize=11.5, fontweight="bold")
     axes[1].legend(loc="upper left", ncol=5, fontsize=9)
     axes[1].grid(True, linestyle="--", alpha=0.35)
 
@@ -148,7 +148,7 @@ def main():
     axes[2].axvspan(EPOCHS["onset"][0], EPOCHS["onset"][1], color="crimson", alpha=0.12, label="Onset Epoch")
     axes[2].set_xlabel("Time from onset (seconds)", fontsize=11)
     axes[2].set_ylabel("Eigenvector Centrality $v_1(t)$", fontsize=10.5)
-    axes[2].set_title("Trajectories of Top 5 Onset Recruited Hubs (Epoch-Based Centrality Surge)", fontsize=11.5, fontweight="bold")
+    axes[2].set_title("Trajectories of Top 5 Onset Recruited Hubs", fontsize=11.5, fontweight="bold")
     axes[2].legend(loc="upper left", ncol=4, fontsize=9)
     axes[2].grid(True, linestyle="--", alpha=0.35)
 
@@ -177,6 +177,9 @@ def main():
     )
     ax_bar.set_title("Primary Seizure Onset Hubs\n(Statistical Epoch Comparison)", fontsize=12.5, fontweight="bold")
     ax_bar.grid(True, linestyle="--", alpha=0.35)
+
+    # Rescale X-axis to highlight fine differences between the top hubs
+    ax_bar.set_xlim(min(top12_vals) * 0.95, max(top12_vals) * 1.02)
 
     # Right Subplot: 2D Functional Role Map (Premonitory Decoupling vs Onset Centrality Gain)
     ax_map = fig2.add_subplot(gs[1])
