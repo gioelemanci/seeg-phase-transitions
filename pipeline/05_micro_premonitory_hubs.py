@@ -86,7 +86,7 @@ def main():
     print("=" * 82 + "\n")
 
     # =========================================================================
-    # FIGURE 06: PRE-ICTAL DECOUPLING & TRAJECTORIES OF PREMONITORY CHANNELS
+    # FIGURE 05: PRE-ICTAL DECOUPLING & TRAJECTORIES OF PREMONITORY CHANNELS
     # =========================================================================
     fig1, axes = plt.subplots(3, 1, figsize=(13, 10), sharex=True)
     fig1.suptitle(
@@ -99,14 +99,14 @@ def main():
     axes[0].plot(
         time_centers,
         global_metrics["pos_edge_density"] * 100,
-        color="#1f77b4",
+        color="#d62728",
         lw=1.7,
         label=f"Positive Synchronization ($W_{{ij}} \\geq {DEFAULT_THRESHOLD}$)",
     )
     axes[0].plot(
         time_centers,
         global_metrics["neg_edge_density"] * 100,
-        color="#d62728",
+        color="#1f77b4",
         lw=1.7,
         label=f"Negative Anticorrelation ($W_{{ij}} \\leq {NEG_DECOUPLING_THRESHOLD}$)",
     )
@@ -153,13 +153,13 @@ def main():
     axes[2].grid(True, linestyle="--", alpha=0.35)
 
     plt.tight_layout(rect=[0, 0.02, 1, 0.96])
-    out_fig1 = os.path.join(OUTPUTS_DIR, "06_micro_premonitory_decoupling.png")
+    out_fig1 = os.path.join(OUTPUTS_DIR, "05_micro_premonitory_decoupling.png")
     plt.savefig(out_fig1, dpi=300)
     print(f"[INFO] Saved premonitory decoupling figure to {out_fig1}")
     plt.show()
 
     # =========================================================================
-    # FIGURE 07: EPOCH-BASED HUB RANKING & 2D FUNCTIONAL ROLE MAP
+    # FIGURE 06: EPOCH-BASED HUB RANKING & 2D FUNCTIONAL ROLE MAP
     # =========================================================================
     fig2 = plt.figure(figsize=(16, 7))
     gs = GridSpec(1, 2, width_ratios=[1, 1.15], wspace=0.25)
@@ -207,14 +207,14 @@ def main():
             bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.7),
         )
 
-    ax_map.set_xlabel(f"Premonitory Decoupling Score $\\langle |W_{{ij}}^{{(-)}}| \\rangle$ in {EPOCHS['premonitory']} s", fontsize=10.5)
-    ax_map.set_ylabel(f"Onset Centrality Shift $\\Delta \\bar{{v}}_1$ ({EPOCHS['onset']} s vs. {EPOCHS['baseline']} s)", fontsize=10.5)
+    ax_map.set_xlabel(f"Premonitory Decoupling Score $\\langle d_i^{{(-)}}\\rangle_{{\\mathrm{{prem}}}}$ in {EPOCHS['premonitory']} s", fontsize=10.5)
+    ax_map.set_ylabel(f"Epoch-Averaged Centrality Gain $\\Delta \\bar{{v}}_1 = \\langle v_1 \\rangle_{{\\mathrm{{onset}}}} - \\langle v_1 \\rangle_{{\\mathrm{{base}}}}$", fontsize=10.5)
     ax_map.set_title("Microscopic Node Role Map:\nPre-Ictal Isolation vs. Ictal Giant Component Recruitment", fontsize=12.5, fontweight="bold")
     ax_map.legend(loc="lower left", fontsize=9.5)
     ax_map.grid(True, linestyle="--", alpha=0.35)
 
     plt.tight_layout()
-    out_fig2 = os.path.join(OUTPUTS_DIR, "07_micro_hub_recruitment_and_roles.png")
+    out_fig2 = os.path.join(OUTPUTS_DIR, "06_micro_hub_recruitment_and_roles.png")
     plt.savefig(out_fig2, dpi=300)
     print(f"[DONE] Saved microscopic role map figure to {out_fig2}")
     plt.show()

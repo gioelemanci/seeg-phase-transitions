@@ -69,7 +69,7 @@ def main():
     ax2.legend(loc="upper left")
 
     plt.tight_layout()
-    out_mod = os.path.join(OUTPUTS_DIR, "04_meso_modularity_collapse.png")
+    out_mod = os.path.join(OUTPUTS_DIR, "03_meso_modularity_collapse.png")
     plt.savefig(out_mod, dpi=300)
     print(f"[INFO] Saved modularity dynamics plot to {out_mod}")
     plt.show()
@@ -108,7 +108,7 @@ def main():
         )
 
     plt.tight_layout(rect=[0, 0.02, 1, 0.95])
-    out_top = os.path.join(OUTPUTS_DIR, "05_meso_community_topology_snapshots.png")
+    out_top = os.path.join(OUTPUTS_DIR, "04_meso_community_topology_snapshots.png")
     plt.savefig(out_top, dpi=300, bbox_inches="tight")
     print(f"[DONE] Saved topological snapshot figure to {out_top}")
     plt.show()

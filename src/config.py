@@ -13,9 +13,11 @@ TARGET_RECORDING_ID = os.getenv("TARGET_RECORDING_ID", "DQ0040P6")
 # --- Manual Onset Overrides (in seconds from recording start) ---
 # Overrides inaccurate clinical timestamps from README.txt without modifying raw metadata.
 ONSET_OVERRIDES_SEC = {
+#    "DB470450": 2000.0,    # Surogate onset override (example)
     "DB470451": 5066.5,
     "DQ0040P6": 6739.5,
-    "DQ0040WG": 4554.5,
+    "DQ0040WG": 4535.5,
+#    "DQ0040WG": 4554.5,
 }
 
 # --- Signal Extraction Parameters (Step 01) ---
@@ -27,10 +29,9 @@ SLIDING_WINDOW_SEC = 2.0
 SLIDING_STEP_SEC = 0.5
 
 # --- Topological Thresholds ---
-DEFAULT_THRESHOLD = 0.50          # Standard threshold for positive synchronization (W_ij >= theta)
+DEFAULT_THRESHOLD = 0.55          # Standard threshold for positive synchronization (W_ij >= theta)
 NEG_DECOUPLING_THRESHOLD = -0.35  # Threshold for anticorrelation / decoupling (W_ij <= theta_neg)
-PERCOLATION_THRESHOLDS = [0.40, 0.50, 0.65]
-SPATIAL_CUTOFF_MM = 15.0          # Distance cutoff in mm to separate short-range vs. long-range links
+PERCOLATION_THRESHOLDS = [0.45, 0.55, 0.65]
 
 # --- Representative Snapshots (for matrix and graph visualization) ---
 SNAPSHOT_TIMES = {
@@ -56,7 +57,7 @@ PATIENT_PROFILES = {
         "pos_threshold": 0.55,
         "neg_threshold": -0.35,
         "epochs": {
-            "baseline": (-84.0, -34.0),
+            "baseline": (-80.0, -30.0),
             "premonitory": (-15.0, 0.0),
             "onset": (0.0, 15.0),
             "ictal": (15.0, 60.0),
@@ -76,17 +77,19 @@ PATIENT_PROFILES = {
         "pos_threshold": 0.55,
         "neg_threshold": -0.35,
         "epochs": {
-            "baseline": (-99.0, -49.0),
+            "baseline": (-100.0, -50.0),
             "premonitory": (-15.0, 0.0),
             "onset": (0.0, 15.0),
             "ictal": (15.0, 60.0),
         },
     },
     "DQ0040WG": {
-        "pos_threshold": 0.60,
-        "neg_threshold": -0.40,
+        #"pos_threshold": 0.60,
+        #"neg_threshold": -0.40,
+        "pos_threshold": 0.55,
+        "neg_threshold": -0.35,
         "epochs": {
-            "baseline": (-106.0, -56.0),
+            "baseline": (-105.0, -55.0),
             "premonitory": (-15.0, 0.0),
             "onset": (0.0, 15.0),
             "ictal": (15.0, 60.0),

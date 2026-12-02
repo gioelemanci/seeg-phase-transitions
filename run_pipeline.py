@@ -10,7 +10,7 @@ from src.config import OUTPUTS_DIR, PROCESSED_DIR, TARGET_RECORDING_ID
 PIPELINE_STEPS = {
     "01": os.path.join("pipeline", "01_extract_chunk.py"),
     "02": os.path.join("pipeline", "02_compute_connectivity.py"),
-    "03": os.path.join("pipeline", "03_macro_percolation_space.py"),
+    "03": os.path.join("pipeline", "03_macro_percolation.py"),
     "04": os.path.join("pipeline", "04_meso_communities.py"),
     "05": os.path.join("pipeline", "05_micro_premonitory_hubs.py"),
 }

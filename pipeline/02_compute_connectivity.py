@@ -96,14 +96,14 @@ def main():
     ax_ts.plot(
         time_centers,
         global_metrics["pos_edge_density"] * 100,
-        color="#1f77b4",
+        color="#d62728",
         lw=1.8,
         label=f"Cooperative Positive Links ($W_{{ij}} \\geq {DEFAULT_THRESHOLD}$)",
     )
     ax_ts.plot(
         time_centers,
         global_metrics["neg_edge_density"] * 100,
-        color="#d62728",
+        color="#1f77b4",
         lw=1.6,
         alpha=0.85,
         label=f"Anticorrelated Links ($W_{{ij}} \\leq {NEG_DECOUPLING_THRESHOLD}$)",
